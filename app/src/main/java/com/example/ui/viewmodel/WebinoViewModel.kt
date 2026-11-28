@@ -121,7 +121,17 @@ class WebinoViewModel(application: Application) : AndroidViewModel(application) 
         emptyList(),
     )
 
-    private val _environmentReport = MutableStateFlow(repo.inspectEnvironment())
+    // تغییر یافت: مقداردهی اولیه سنگین از روی Main Thread برداشته شد و یک وضعیت پیش‌فرض گرفت
+    private val _environmentReport = MutableStateFlow(
+        EnvironmentCheckReport(
+            isReady = false,
+            status = com.example.domain.model.BuildEngineStatus.CHECKING,
+            freeStorageMb = 0, freeRamMb = 0, totalRamMb = 0,
+            hasEmbeddedStubs = false, hasJavaCompiler = false, hasDexCompiler = false,
+            hasApkSigner = false, hasKeystoreCrypto = false, androidSdkInt = 0,
+            issues = emptyList()
+        )
+    )
     val environmentReport: StateFlow<EnvironmentCheckReport> = _environmentReport.asStateFlow()
 
     private val _storageStats = MutableStateFlow(StorageStats())
@@ -141,13 +151,20 @@ class WebinoViewModel(application: Application) : AndroidViewModel(application) 
     val hasCompletedSplash: StateFlow<Boolean> = _hasCompletedSplash.asStateFlow()
 
     init {
-        refreshSystemStats()
+        // تغییر یافت: انتقال کارهای سنگین به ترد پس‌زمینه (IO) برای جلوگیری از ANR
+        viewModelScope.launch(Dispatchers.IO) {
+            refreshSystemStats()
+        }
     }
 
     fun refreshSystemStats() {
-        _environmentReport.value = inspectBuildEnvUseCase()
-        val (outB, cacheB, mediaB) = repo.calculateStorageBreakdown()
-        _storageStats.value = StorageStats(outB, cacheB, mediaB)
+        viewModelScope.launch(Dispatchers.IO) {
+            val report = inspectBuildEnvUseCase()
+            val (outB, cacheB, mediaB) = repo.calculateStorageBreakdown()
+            
+            _environmentReport.value = report
+            _storageStats.value = StorageStats(outB, cacheB, mediaB)
+        }
     }
 
     fun recheckEnvironment() {
@@ -404,7 +421,7 @@ class WebinoViewModel(application: Application) : AndroidViewModel(application) 
     fun setDefaultSigningKey(keyId: Long) {
         viewModelScope.launch {
             repo.setDefaultSigningKey(keyId)
-            _snackbarMessage.value = tr("کلید پیشفرض امضا تغییر کرد.", "Default signing key changed.")
+            _snackbarMessage.value = tr("کلید پیش‌فرض امضا تغییر کرد.", "Default signing key changed.")
         }
     }
 

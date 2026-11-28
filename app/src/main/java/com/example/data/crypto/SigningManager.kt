@@ -51,8 +51,13 @@ data class LoadedSigningMaterial(
 class SigningManager(private val context: Context) {
 
     init {
-        if (Security.getProvider(BouncyCastleProvider.PROVIDER_NAME) == null) {
-            Security.addProvider(BouncyCastleProvider())
+        // تغییر یافت: قرار دادن در runCatching برای جلوگیری از کرش در سیستم‌هایی مثل HyperOS
+        runCatching {
+            if (Security.getProvider(BouncyCastleProvider.PROVIDER_NAME) == null) {
+                Security.addProvider(BouncyCastleProvider())
+            }
+        }.onFailure {
+            android.util.Log.e("SigningManager", "Failed to load BouncyCastle", it)
         }
     }
 
@@ -134,14 +139,12 @@ class SigningManager(private val context: Context) {
                 }
                 break
             } catch (e: java.io.IOException) {
-                // PKCS12/BKS report a bad password as an IOException caused by UnrecoverableKeyException.
                 if (e.cause is java.security.UnrecoverableKeyException ||
                     e.message?.contains("password", ignoreCase = true) == true
                 ) {
                     wrongPassword = true
                 }
             } catch (_: Exception) {
-                // This keystore type is unavailable on Android or does not match the file; try the next one.
             }
         }
         val ks = loaded ?: throw IllegalArgumentException(
@@ -202,7 +205,7 @@ class SigningManager(private val context: Context) {
         password: String,
     ): LoadedSigningMaterial {
         val file = File(keystorePath)
-        require(file.exists()) { "فایل Keystore در مسیر ذخیرهشده وجود ندارد." }
+        require(file.exists()) { "فایل Keystore در مسیر ذخیره‌شده وجود ندارد." }
         val ks = KeyStore.getInstance("PKCS12")
         file.inputStream().use { ks.load(it, password.toCharArray()) }
         val key = ks.getKey(alias, password.toCharArray()) as? PrivateKey
@@ -229,7 +232,6 @@ class SigningManager(private val context: Context) {
                 material.certificateChain.toTypedArray(),
             )
         }
-        // Write to a temp file first and swap atomically, so a crash can never leave a truncated keystore.
         val target = File(keystorePath)
         val tmp = File(target.parentFile, "${target.name}.tmp")
         tmp.outputStream().use { ks.store(it, newPassword.toCharArray()) }
@@ -268,9 +270,6 @@ class SigningManager(private val context: Context) {
             System.arraycopy(enc, 0, combined, 1 + iv.size, enc.size)
             "AKS:" + Base64.encodeToString(combined, Base64.NO_WRAP)
         } catch (e: Throwable) {
-            // The weaker local-seed fallback exists only for JVM unit tests, where the AndroidKeyStore
-            // provider is absent. On a real device a keystore failure must surface instead of silently
-            // protecting the password with a key stored next to the .p12.
             if (Security.getProvider("AndroidKeyStore") != null) throw e
             val prefsKey = getOrCreateLocalFallbackSecret()
             val cipher = Cipher.getInstance("AES/GCM/NoPadding")
