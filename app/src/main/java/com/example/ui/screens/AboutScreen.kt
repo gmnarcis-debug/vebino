@@ -23,7 +23,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.Badge
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Code
@@ -70,7 +69,6 @@ import com.example.ui.components.WebinoSecondaryButton
 import com.example.ui.components.localizeNumber
 import com.example.ui.theme.CyanAccent
 import com.example.ui.theme.ElectricViolet
-import com.example.ui.theme.JetBrainsMonoFamily
 import com.example.ui.theme.MintGreen
 import com.example.ui.theme.SkyBlue
 import com.example.ui.theme.SoftOrange
@@ -87,8 +85,7 @@ fun AboutScreen(
     onBack: () -> Unit,
     onNotify: (String) -> Unit,
     onContactSupportClick: (() -> Unit)? = null,
-    onRateMyketClick: (() -> Unit)? = null,
-    onOtherAppsClick: (() -> Unit)? = null,
+    onRateBazaarClick: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val tokens = WebinoThemeTokens.colors
@@ -370,7 +367,7 @@ fun AboutScreen(
                 }
             }
 
-            // 5. Myket Rating & Other Apps Card
+            // 5. Bazaar Rating Card  ← تنها دکمه: نظردهی در بازار
             item {
                 AnimatedVisibility(
                     visible = showStoreCard,
@@ -381,21 +378,21 @@ fun AboutScreen(
                             Webino3DGlassIcon(type = Webino3DIconType.OUTPUTS, size = 38.dp)
                             Spacer(Modifier.width(10.dp))
                             Text(
-                                text = appString(R.string.about_myket_section_title),
+                                text = appString(R.string.about_bazaar_section_title),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                             )
                         }
                         Spacer(Modifier.height(14.dp))
                         WebinoSecondaryButton(
-                            text = appString(R.string.about_myket_review_btn),
+                            text = appString(R.string.about_bazaar_review_btn),
                             icon = Icons.Rounded.StarRate,
                             accent = SoftOrange,
                             onClick = {
-                                if (onRateMyketClick != null) {
-                                    onRateMyketClick()
+                                if (onRateBazaarClick != null) {
+                                    onRateBazaarClick()
                                 } else {
-                                    ExternalIntentHelper.openMyketReview(
+                                    ExternalIntentHelper.openBazaarReview(
                                         context = context,
                                         noTargetMessage = noStoreMsg,
                                         onError = onNotify,
@@ -404,27 +401,7 @@ fun AboutScreen(
                             },
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .testTag("about_myket_review_btn"),
-                        )
-                        Spacer(Modifier.height(10.dp))
-                        WebinoSecondaryButton(
-                            text = appString(R.string.about_myket_dev_btn),
-                            icon = Icons.Rounded.Apps,
-                            accent = ElectricViolet,
-                            onClick = {
-                                if (onOtherAppsClick != null) {
-                                    onOtherAppsClick()
-                                } else {
-                                    ExternalIntentHelper.openMyketDeveloperApps(
-                                        context = context,
-                                        noTargetMessage = noStoreMsg,
-                                        onError = onNotify,
-                                    )
-                                }
-                            },
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .testTag("about_myket_dev_btn"),
+                                .testTag("about_bazaar_review_btn"),
                         )
                     }
                 }

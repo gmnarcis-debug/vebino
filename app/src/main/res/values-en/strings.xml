@@ -113,7 +113,7 @@
     <string name="settings_signing_title">Digital Signing &amp; Keystore Manager</string>
     <string name="settings_storage_title">Storage &amp; Privacy</string>
     <string name="settings_clear_cache_btn">Clear Temporary Build Cache</string>
-    <string name="settings_help_title">Help, Support &amp; Store Checklist</string>
+    <string name="settings_help_title">Help, Support &amp; Publishing on Bazaar</string>
     <string name="settings_about_title">About WEBINO</string>
 
     <!-- Build & Outputs -->
@@ -136,11 +136,10 @@
     <string name="about_manager_label">Management:</string>
     <string name="about_manager_value">Eng. Mahdi Rezaei</string>
     <string name="about_support_btn">Contact Support</string>
-    <string name="about_myket_section_title">Community &amp; Myket Store</string>
-    <string name="about_myket_review_btn">Rate &amp; Review on Myket</string>
-    <string name="about_myket_dev_btn">Our Other Apps</string>
+    <string name="about_bazaar_section_title">Community &amp; Cafe Bazaar</string>
+    <string name="about_bazaar_review_btn">Rate &amp; Review on Bazaar</string>
     <string name="about_no_email_app">No email app is configured on this device.</string>
-    <string name="about_no_store_browser">Myket or a web browser was not found on this device.</string>
+    <string name="about_no_store_browser">Bazaar or a web browser was not found on this device.</string>
 
     <!-- Double-back exit -->
     <string name="double_back_exit_prompt">Press Back again to exit.</string>

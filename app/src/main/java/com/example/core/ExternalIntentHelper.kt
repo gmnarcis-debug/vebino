@@ -10,9 +10,10 @@ object ExternalIntentHelper {
 
     private const val SUPPORT_EMAIL_INTERNAL = "gmnarcis@gmail.com"
     const val OFFICIAL_PACKAGE_NAME = "red.line.vebino"
-    private const val MYKET_PACKAGE_NAME = "ir.mservices.market"
-    const val MYKET_DEVELOPER_URL = "https://myket.ir/developer/dev-36089"
-    const val MYKET_APP_WEB_URL = "https://myket.ir/app/red.line.vebino"
+
+    // ── بازار (Cafe Bazaar) ─────────────────────────────────────────
+    private const val BAZAAR_PACKAGE_NAME = "com.farsitel.bazaar"
+    const val BAZAAR_APP_WEB_URL = "https://cafebazaar.ir/app/red.line.vebino"
 
     fun buildSupportEmailIntent(subject: String): Intent =
         Intent(Intent.ACTION_SENDTO).apply {
@@ -21,22 +22,34 @@ object ExternalIntentHelper {
             putExtra(Intent.EXTRA_SUBJECT, subject)
         }
 
-    fun buildMyketReviewIntents(): List<Intent> = listOf(
-        Intent(Intent.ACTION_VIEW, Uri.parse("myket://comment?id=$OFFICIAL_PACKAGE_NAME")).apply {
-            setPackage(MYKET_PACKAGE_NAME)
-        },
-        Intent(Intent.ACTION_VIEW, Uri.parse("myket://comment?id=$OFFICIAL_PACKAGE_NAME")),
-        Intent(Intent.ACTION_VIEW, Uri.parse("myket://details?id=$OFFICIAL_PACKAGE_NAME")).apply {
-            setPackage(MYKET_PACKAGE_NAME)
-        },
-        Intent(Intent.ACTION_VIEW, Uri.parse(MYKET_APP_WEB_URL)),
-    )
+    /** اولویت: دیپ‌لینک نظردهی → صفحه اپ → وب‌فال‌بک مرورگر */
+    fun buildBazaarReviewIntents(): List<Intent> = listOf(
+        // 1) صفحه اپ در بازار با تب نظرات باز
+        Intent(
+            Intent.ACTION_VIEW,
+            Uri.parse("bazaar://details?id=$OFFICIAL_PACKAGE_NAME&showComment=true"),
+        ).apply { setPackage(BAZAAR_PACKAGE_NAME) },
 
-    fun buildMyketDeveloperIntents(): List<Intent> = listOf(
-        Intent(Intent.ACTION_VIEW, Uri.parse(MYKET_DEVELOPER_URL)).apply {
-            setPackage(MYKET_PACKAGE_NAME)
-        },
-        Intent(Intent.ACTION_VIEW, Uri.parse(MYKET_DEVELOPER_URL)),
+        // 2) همان لینک بدون پکیج صریح (اگر کاربر بازار دیگری نصب دارد)
+        Intent(
+            Intent.ACTION_VIEW,
+            Uri.parse("bazaar://details?id=$OFFICIAL_PACKAGE_NAME&showComment=true"),
+        ),
+
+        // 3) صفحه اپ
+        Intent(
+            Intent.ACTION_VIEW,
+            Uri.parse("bazaar://details?id=$OFFICIAL_PACKAGE_NAME"),
+        ).apply { setPackage(BAZAAR_PACKAGE_NAME) },
+
+        // 4) دیپ‌لینک قدیمی نظردهی
+        Intent(
+            Intent.ACTION_VIEW,
+            Uri.parse("bazaar://comment?id=$OFFICIAL_PACKAGE_NAME"),
+        ).apply { setPackage(BAZAAR_PACKAGE_NAME) },
+
+        // 5) وب‌فال‌بک مرورگر
+        Intent(Intent.ACTION_VIEW, Uri.parse(BAZAAR_APP_WEB_URL)),
     )
 
     fun openSupportEmail(
@@ -52,23 +65,12 @@ object ExternalIntentHelper {
         }
     }
 
-    fun openMyketReview(
+    fun openBazaarReview(
         context: Context,
         noTargetMessage: String,
         onError: (String) -> Unit,
     ) {
-        val launched = launchWithResolverOrDirect(context, buildMyketReviewIntents())
-        if (!launched) {
-            onError(noTargetMessage)
-        }
-    }
-
-    fun openMyketDeveloperApps(
-        context: Context,
-        noTargetMessage: String,
-        onError: (String) -> Unit,
-    ) {
-        val launched = launchWithResolverOrDirect(context, buildMyketDeveloperIntents())
+        val launched = launchWithResolverOrDirect(context, buildBazaarReviewIntents())
         if (!launched) {
             onError(noTargetMessage)
         }

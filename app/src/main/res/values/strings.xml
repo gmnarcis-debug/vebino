@@ -113,7 +113,7 @@
     <string name="settings_signing_title">مدیریت امضای دیجیتال و Keystore</string>
     <string name="settings_storage_title">مدیریت فضای ذخیره‌سازی و حریم خصوصی</string>
     <string name="settings_clear_cache_btn">پاکسازی فایل‌های موقت کامپایل</string>
-    <string name="settings_help_title">راهنما، پشتیبانی و انتشار در مایکت</string>
+    <string name="settings_help_title">راهنما، پشتیبانی و انتشار در بازار</string>
     <string name="settings_about_title">درباره وبینو (WEBINO)</string>
 
     <!-- Build & Outputs -->
@@ -136,11 +136,10 @@
     <string name="about_manager_label">مدیریت:</string>
     <string name="about_manager_value">مهندس مهدی رضایی</string>
     <string name="about_support_btn">ارتباط با پشتیبانی</string>
-    <string name="about_myket_section_title">همراهی و انتشار در مایکت</string>
-    <string name="about_myket_review_btn">ثبت نظر و امتیاز در مایکت</string>
-    <string name="about_myket_dev_btn">دیگر برنامه‌های ما</string>
+    <string name="about_bazaar_section_title">همراهی در کافه‌بازار</string>
+    <string name="about_bazaar_review_btn">ثبت نظر و امتیاز در بازار</string>
     <string name="about_no_email_app">هیچ برنامه ایمیلی روی دستگاه شما پیکربندی نشده است.</string>
-    <string name="about_no_store_browser">برنامه مایکت یا مرورگر برای باز کردن این صفحه یافت نشد.</string>
+    <string name="about_no_store_browser">برنامه بازار یا مرورگر برای باز کردن این صفحه یافت نشد.</string>
 
     <!-- Double-back exit -->
     <string name="double_back_exit_prompt">برای خروج، یک بار دیگر دکمه بازگشت را بزنید.</string>
