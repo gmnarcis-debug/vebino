@@ -377,7 +377,7 @@ fun SettingsScreen(
                             text = if (isFa) {
                                 "نسخه $localizedVer • تیم ردلاین سافت البرز • پشتیبانی و مایکت"
                             } else {
-                                "Version ${BuildConfig.VERSION_NAME} • RedLine Soft Alborz • Support & Myket"
+                                "Version ${BuildConfig.VERSION_NAME} • RedLine Soft Alborz • Support & Bazaar"
                             },
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
