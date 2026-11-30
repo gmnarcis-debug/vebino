@@ -495,7 +495,6 @@ class WebinoUiComposeTest {
     fun `about screen shows official developer info and hides support email text`() {
         var supportClicked = false
         var reviewClicked = false
-        var devAppsClicked = false
 
         composeRule.setContent {
             ProvideLocalizedResources(AppLanguage.FA) {
@@ -506,8 +505,7 @@ class WebinoUiComposeTest {
                         onBack = {},
                         onNotify = {},
                         onContactSupportClick = { supportClicked = true },
-                        onRateMyketClick = { reviewClicked = true },
-                        onOtherAppsClick = { devAppsClicked = true },
+                        onRateBazaarClick = { reviewClicked = true },
                     )
                 }
             }
@@ -530,27 +528,20 @@ class WebinoUiComposeTest {
         composeRule.onNodeWithTag("about_support_email_btn").performClick()
         assertTrue(supportClicked)
 
-        composeRule.onNodeWithTag("about_list").performScrollToNode(hasTestTag("about_myket_review_btn"))
-        composeRule.onNodeWithTag("about_myket_review_btn").performClick()
+        composeRule.onNodeWithTag("about_list").performScrollToNode(hasTestTag("about_bazaar_review_btn"))
+        composeRule.onNodeWithTag("about_bazaar_review_btn").performClick()
         assertTrue(reviewClicked)
-
-        composeRule.onNodeWithTag("about_list").performScrollToNode(hasTestTag("about_myket_dev_btn"))
-        composeRule.onNodeWithTag("about_myket_dev_btn").performClick()
-        assertTrue(devAppsClicked)
     }
 
     @Test
-    fun `external intent helper constructs support email and myket deep link intents`() {
+    fun `external intent helper constructs support email and bazaar deep link intents`() {
         val mailIntent = ExternalIntentHelper.buildSupportEmailIntent("پشتیبانی وبینو")
         assertEquals(android.content.Intent.ACTION_SENDTO, mailIntent.action)
         assertTrue(mailIntent.dataString?.startsWith("mailto:") == true)
 
-        val reviewIntents = ExternalIntentHelper.buildMyketReviewIntents()
-        assertTrue(reviewIntents.any { it.dataString == "myket://comment?id=red.line.vebino" })
-        assertTrue(reviewIntents.any { it.dataString == "https://myket.ir/app/red.line.vebino" })
-
-        val devIntents = ExternalIntentHelper.buildMyketDeveloperIntents()
-        assertTrue(devIntents.any { it.dataString == "https://myket.ir/developer/dev-36089" })
+        val reviewIntents = ExternalIntentHelper.buildBazaarReviewIntents()
+        assertTrue(reviewIntents.any { it.dataString == "bazaar://details?id=red.line.vebino&showComment=true" })
+        assertTrue(reviewIntents.any { it.dataString == "https://cafebazaar.ir/app/red.line.vebino" })
     }
 
     @Test
@@ -587,5 +578,3 @@ class WebinoUiComposeTest {
         assertTrue(state.onBackPressed(9000L))
     }
 }
-
-
