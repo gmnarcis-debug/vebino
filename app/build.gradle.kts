@@ -22,7 +22,7 @@ android {
     
     // تغییرات نسخه اینجا اعمال شد:
     versionCode = 3
-    versionName = "1.2"
+    versionName = "1.3"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
